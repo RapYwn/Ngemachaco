@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-body text-cocoa-900 bg-foam antialiased;
+  }
+
+  ::selection {
+    @apply bg-matcha-300 text-cocoa-900;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-optical-sizing: auto;
+    font-variation-settings: 'SOFT' 100, 'WONK' 1;
+  }
+
+  :focus-visible {
+    outline: 2px solid theme('colors.cocoa.900');
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-7 py-4 text-sm font-semibold tracking-wide transition-transform duration-300 active:scale-95;
+  }
+
+  .btn-solid {
+    @apply btn bg-cocoa-900 text-foam;
+  }
+
+  .btn-solid::before {
+    content: '';
+    @apply absolute inset-0 origin-bottom scale-y-0 bg-matcha-300 transition-transform duration-500 ease-out;
+  }
+
+  .btn-solid:hover::before {
+    @apply scale-y-100;
+  }
+
+  .btn-solid > span {
+    @apply relative z-10 transition-colors duration-500;
+  }
+
+  .btn-solid:hover > span {
+    @apply text-cocoa-900;
+  }
+}
+
+/* Paper grain: gives flat colour fields a printed feel. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee,
+  .animate-floaty {
+    animation: none !important;
+  }
+}
+
+/* Lenis smooth scroll */
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
