@@ -58,7 +58,3 @@ npm run dev
 ```
 
 Buka [http://localhost:3000](http://localhost:3000) di browser. Script `npm run dev` menjalankan Next.js dengan host `0.0.0.0`, sehingga aplikasi juga dapat diakses dari perangkat lain dalam jaringan lokal (LAN) melalui IP lokal komputer.
-
-## Kontributor
-
-- **Rafli Yuwan Igas Arima** ([@RapYwn](https://github.com/RapYwn))
